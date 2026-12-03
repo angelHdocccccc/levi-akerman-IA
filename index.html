@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LEVI // Unidad Operativa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container" id="app-container">
+    <!-- Barra superior -->
+    <header class="hud-header">
+      <div class="status-badge">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">OPERATIVO</span>
+      </div>
+      <div class="mode-label" id="current-mode-label">MODO: GENERAL</div>
+    </header>
+
+    <!-- Escenario central -->
+    <main class="core-stage">
+      <!-- Visor de cámara -->
+      <section class="camera-box hidden" id="camera-box" aria-label="Visor de cámara">
+        <video id="camera-stream" autoplay playsinline></video>
+        <canvas id="capture-canvas" class="hidden"></canvas>
+        <button type="button" class="btn-capture" id="btn-capture">
+          📸 Capturar y evaluar
+        </button>
+      </section>
+
+      <!-- Avatar de Levi -->
+      <div class="avatar-wrapper" id="avatar-wrapper">
+        <div class="pulse-ring"></div>
+        <img
+          src="fotos%20levi/avatar%20levi.png"
+          alt="Avatar de Levi Ackerman"
+          class="levi-avatar"
+          id="levi-avatar"
+        />
+      </div>
+
+      <!-- Panel de cronómetro -->
+      <section class="timer-panel hidden" id="timer-panel" aria-label="Temporizador de entrenamiento">
+        <div class="timer-display" id="timer-display">00:45</div>
+        <div class="timer-controls">
+          <button type="button" class="btn-mini" onclick="startTimer(45)">45s</button>
+          <button type="button" class="btn-mini" onclick="startTimer(60)">1m</button>
+          <button type="button" class="btn-mini" onclick="startTimer(180)">3m</button>
+          <button type="button" class="btn-mini btn-stop" onclick="stopTimer()">Parar</button>
+        </div>
+      </section>
+
+      <!-- Respuesta de Levi -->
+      <section class="dialogue-box" id="dialogue-box" aria-live="polite">
+        <p class="levi-name">LEVI ACKERMAN</p>
+        <p class="levi-text" id="levi-response">
+          Tch... Ya estoy aquí. No pierdas el tiempo y dime qué necesitas.
+        </p>
+      </section>
+    </main>
+
+    <!-- Selector de modos -->
+    <nav class="mode-selector" aria-label="Modos de operación">
+      <button type="button" class="mode-btn active" data-mode="general">🎙️ General</button>
+      <button type="button" class="mode-btn" data-mode="vision">👁️ Visión</button>
+      <button type="button" class="mode-btn" data-mode="estudio">📚 Estudio</button>
+      <button type="button" class="mode-btn" data-mode="entreno">🔥 Entreno</button>
+    </nav>
+
+    <!-- Entrada de texto y micrófono -->
+    <footer class="input-bar">
+      <input
+        type="text"
+        id="text-input"
+        placeholder="Habla claro y directo..."
+        autocomplete="off"
+      />
+      <button type="button" class="btn-send" id="btn-send" aria-label="Enviar mensaje">➤</button>
+      <button type="button" class="btn-mic" id="btn-mic" aria-label="Hablar con Levi">🎤</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
